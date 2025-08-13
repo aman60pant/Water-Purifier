@@ -23,51 +23,58 @@
     <link rel="stylesheet" href="css/default.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
-<style>
-    body {
-      background-color: #f8f9fa;
-    }
-    .contact-section {
-      padding: 50px 0;
-    }
-    .contact-info {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-    }
-    .contact-info h5 {
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-    .map-placeholder {
-      background: #e9ecef;
-      height: 300px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 20px;
-      color: #6c757d;
-    }
-    .contact-form {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-    }
-    .btn-send {
-      background-color: #007bff;
-      color: white;
-      font-weight: bold;
-      border-radius: 5px;
-      padding: 10px 20px;
-    }
-    .btn-send:hover {
-      background-color: #0056b3;
-    }
-</style>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .contact-section {
+            padding: 50px 0;
+        }
+
+        .contact-info {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info h5 {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .map-placeholder {
+            background: #e9ecef;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: #6c757d;
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-send {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            padding: 10px 20px;
+        }
+
+        .btn-send:hover {
+            background-color: #0056b3;
+        }
+    </style>
 </head>
 
 <body>
@@ -87,7 +94,7 @@
     <!--====== PREALOADER PART START ======-->
 
     <!--====== HEADER PART START ======-->
-    <?php include("./include/header.php") ?> 
+    <?php include("./include/header.php") ?>
     <section id="page-banner" class="pt-200 pb-150 bg_cover" style="background-image: url(images/best-water/pages-banner.png)">
         <div class="container">
             <div class="row">
@@ -110,15 +117,15 @@
                     <p><strong>Contact Num:</strong> 071-438110, 9801811118, 9860075190</p>
                 </div>
                 <div class="map-placeholder">
-                    <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3160.6675518985653!2d83.46195511042303!3d27.676420126756618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3996877129b0f033%3A0xa3aef88405e20d65!2sBest%20Water%20Solution%20Pvt%20Ltd.!5e1!3m2!1sen!2sin!4v1755065303322!5m2!1sen!2sin" 
-                            width="100%" 
-                            height="350" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3160.6675518985653!2d83.46195511042303!3d27.676420126756618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3996877129b0f033%3A0xa3aef88405e20d65!2sBest%20Water%20Solution%20Pvt%20Ltd.!5e1!3m2!1sen!2sin!4v1755065303322!5m2!1sen!2sin"
+                        width="100%"
+                        height="350"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
                 </div>
             </div>
             <!-- Right Column -->
@@ -130,13 +137,31 @@
                             <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
                         </div>
                         <div class="mb-3">
-                            <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
-                            <input type="tel" class="form-control" id="phone" placeholder="Enter Phone Number" required>
+                            <label for="phone" class="form-label">
+                                Phone Number <span class="text-danger">*</span>
+                            </label>
+                            <input type="tel"
+                                class="form-control"
+                                id="phone"
+                                placeholder="Enter Phone Number"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                minlength="10"
+                                required
+                                oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+                            <small class="form-text text-muted">Enter 10 digit mobile number</small>
                         </div>
+
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                            <input type="email"
+                                class="form-control"
+                                id="email"
+                                placeholder="Enter your email"
+                                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                                title="Enter a valid email address">
                         </div>
+
                         <div class="mb-3">
                             <label for="address" class="form-label">Address</label>
                             <input type="address" class="form-control" id="address" placeholder="Enter your Address">

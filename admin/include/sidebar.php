@@ -36,7 +36,6 @@
             <a href="home.php" class="list-group-item list-group-item-action bg-light"><i
                     class="fa-solid fa-gauge-simple"></i>Dashboard</a>
         </li>
-
         <li class="top">
             <a href="#subadmin" data-toggle="collapse" aria-expanded="false"
                 class="d-flex justify-content-between list-group-item list-group-item-action bg-light">
@@ -50,9 +49,22 @@
             <ul class="collapse list-unstyled" id="subadmin">
                 <li><a class="list-group-item list-group-item-action bg-light" href="add_miniadmin.php"><i
                             class="fa-solid fa-user-pen"></i>Create Sub-Admin</a></li>
-                            <li><a class="list-group-item list-group-item-action bg-light" href="view_miniadmin.php"><i
+                <li><a class="list-group-item list-group-item-action bg-light" href="view_miniadmin.php"><i
                             class="fa-solid fa-eye"></i>View Subadmin's</a>
                 </li>
+            </ul>
+        </li>
+        <li class="top">
+            <a href="#subadmin1" data-toggle="collapse" aria-expanded="false"
+                class="d-flex justify-content-between list-group-item list-group-item-action bg-light">
+                <span>
+                    <i class="fa-solid fa-user-tie"></i>Salary
+                </span>
+                <div class="open_drop">
+                    <i class="fa-solid fa-angle-right"></i>
+                </div>
+            </a>
+            <ul class="collapse list-unstyled" id="subadmin1">
                 <li><a class="list-group-item list-group-item-action bg-light" href="add_salary.php"><i
                             class="fa-solid fa-user-pen"></i>Add Salary</a></li>
                 <li><a class="list-group-item list-group-item-action bg-light" href="view_salary.php"><i
@@ -60,6 +72,10 @@
                 </li>
             </ul>
         </li>
+
+
+
+
         <li class="top">
             <a href="#master" data-toggle="collapse" aria-expanded="false"
                 class="d-flex justify-content-between list-group-item list-group-item-action bg-light">
@@ -71,16 +87,16 @@
                 </div>
             </a>
             <ul class="collapse list-unstyled" id="master">
-               
+
                 <li><a class="list-group-item list-group-item-action bg-light" href="product-create.php"><i
                             class="fa-solid fa-highlighter"></i>Product Create</a></li>
                 <li><a class="list-group-item list-group-item-action bg-light" href="view-product-list.php"><i
                             class="fa-solid fa-highlighter"></i>View Product List</a></li>
-             
+
             </ul>
         </li>
 
-      
+
 
         <li class="top">
             <a href="#raw-material" data-toggle="collapse" aria-expanded="false"

@@ -177,7 +177,7 @@ table img {
                                                 <tr>
                                                     <td><?php echo $j; ?></td>
                                                     <td><?php echo $product_name; ?></td>
-                                                    <td><?php echo $product_price; ?></td>
+                                                    <td>₹<?php echo $product_price; ?></td>
                                                     <td><?php echo $product_description; ?></td>
                                                     <td>
                                                         <img src="product-image/<?php echo $image; ?>" width="50" height="50" class="rounded-circle">

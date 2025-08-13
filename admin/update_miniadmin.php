@@ -69,13 +69,15 @@ $sql = "UPDATE `miniadmin_tb` SET
 WHERE `id`='$id'";
     }
      else {
-		$sql = "UPDATE `miniadmin_tb` SET 
-		`name`='$name',
-		`phone`='$mobile',
-		`address`='$address',
-		`email`='$email',
-		`password`='$password'
-		WHERE `id`='$id'";
+		$role = mysqli_real_escape_string($con, $_POST['role']);
+$sql = "UPDATE `miniadmin_tb` SET 
+`name`='$name',
+`phone`='$mobile',
+`address`='$address',
+`email`='$email',
+`password`='$password',
+`role`='$role'
+WHERE `id`='$id'";
 	}
 
 	$run = mysqli_query($con, $sql);
@@ -134,7 +136,7 @@ WHERE `id`='$id'";
     <style>
     .tt {
         font-size: 14px !important;
-        padding: 14px 0 14px 10px;
+        padding: 0px;
     }
 
     .tt2 {

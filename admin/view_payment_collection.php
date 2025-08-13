@@ -150,7 +150,7 @@ include("config/connection.php");
                                             <select id="paymentMode" class=" form-control shadow-sm">
                                                 <option value="">All Payment</option>
                                                 <option value="Cash">Cash</option>
-                                                <option value="Bank">Bank (UPI, Net Banking, Cards)</option>
+                                                <option value="Bank">Bank (phonepay, eSewa, etc)</option>
                                             </select>
                                         </div>
 
