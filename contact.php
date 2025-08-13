@@ -23,7 +23,51 @@
     <link rel="stylesheet" href="css/default.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
-
+<style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .contact-section {
+      padding: 50px 0;
+    }
+    .contact-info {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    .contact-info h5 {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .map-placeholder {
+      background: #e9ecef;
+      height: 300px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 20px;
+      color: #6c757d;
+    }
+    .contact-form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    .btn-send {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      padding: 10px 20px;
+    }
+    .btn-send:hover {
+      background-color: #0056b3;
+    }
+</style>
 </head>
 
 <body>
@@ -43,8 +87,7 @@
     <!--====== PREALOADER PART START ======-->
 
     <!--====== HEADER PART START ======-->
-    <?php include("./include/header.php") ?>
-    
+    <?php include("./include/header.php") ?> 
     <section id="page-banner" class="pt-200 pb-150 bg_cover" style="background-image: url(images/best-water/pages-banner.png)">
         <div class="container">
             <div class="row">
@@ -57,18 +100,18 @@
         </div>
     </section>
 
-    <!--====== PAGE BANNER PART ENDS ======-->
-
-    <!--====== CONTACT PART START ======-->
-    <section id="contact-part" class="pt-30 mb-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="contact-map pt-45">
-                        <h6>Our Location</h6>
-                        <!-- Google Map iframe with your location -->
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d221243.18006297929!2d78.189097!3d29.992463!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39096f18024a36ab%3A0x5b578b6f1c4a0e59!2s29.992463%2C%2078.189097!5e0!3m2!1sen!2sin!4v1698322199872!5m2!1sen!2sin" 
+    <div class="container contact-section">
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-md-6">
+                <div class="contact-info mb-4">
+                    <h5>Get in Touch</h5>
+                    <p><strong>Office Mail:</strong> bestwater23@gmail.com</p>
+                    <p><strong>Contact Num:</strong> 071-438110</p>
+                </div>
+                <div class="map-placeholder">
+                    <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3160.6675518985653!2d83.46195511042303!3d27.676420126756618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3996877129b0f033%3A0xa3aef88405e20d65!2sBest%20Water%20Solution%20Pvt%20Ltd.!5e1!3m2!1sen!2sin!4v1755065303322!5m2!1sen!2sin" 
                             width="100%" 
                             height="350" 
                             style="border:0;" 
@@ -76,76 +119,41 @@
                             loading="lazy" 
                             referrerpolicy="no-referrer-when-downgrade">
                         </iframe>
-                    </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="contact-info pt-45">
-                        <h6>Contact Info</h6>
-                        <p>Get in touch with BEST WATER for reliable, fast, and efficient water purifier services. We ensure the job is done right, the first time, every time.</p>
-                        <ul>
-                            <li>
-                                <div class="icon">
-                                    <i class="fa fa-map-marker"></i>
-                                </div>
-                                <div class="cont pl-15">
-                                    <!-- <p>123, Water Street, Near Green Park, New Delhi, India</p> -->
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <i class="fa fa-envelope"></i>
-                                </div>
-                                <div class="cont pl-15">
-                                    <p>
-                                        <!-- <a href="mailto:info@bestwaterro.com">info@bestwaterro.com</a> -->
-                                    </p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <i class="fa fa-phone"></i>
-                                </div>
-                                <div class="cont pl-15">
-                                    <p>
-                                        <!-- <a href="tel:+91999998888">+91-99999 88888</a> -->
-                                    </p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+            </div>
+            <!-- Right Column -->
+            <div class="col-md-6">
+                <div class="contact-form">
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="Enter phone number">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="Write your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-send">Send Message</button>
+                    </form>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!--====== CONTACT PART ENDS ======-->
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!--====== DELIVERY PART START ======-->
-    <section id="delivery-part" class="bg_cover" data-overlay="8" style="background-image: url(images/bg-2.jpg)">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 offset-xl-1">
-                    <div class="delivery-text text-center pb-30">
-                        <h2>Why Choose BEST WATER RO Services?</h2>
-                        <p>At BEST WATER, we focus on providing high-quality water purification systems to ensure your family gets pure and safe drinking water. As a trusted RO manufacturer and service provider, we offer unmatched service and innovation for a healthier lifestyle.</p>
-                        <ul class="text-left" style="color:white;">
-                            <li><i class="fa fa-angle-right"></i> Fixed Rate for all RO services and spare parts.</li>
-                            <li><i class="fa fa-angle-right"></i> Skilled and Certified Technicians for installation and maintenance.</li>
-                            <li><i class="fa fa-angle-right"></i> Fast and reliable service, with most issues resolved within 2 houरु.</li>
-                            <li><i class="fa fa-angle-right"></i> 30-day satisfaction guarantee on all services and installations.</li>
-                        </ul>
 
-                        <br><br>
 
-                        <a href="#">Contact Us for More Information</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="delivery-image d-none d-lg-flex align-items-end">
-           <center><img src="images/best-water/best-water-image.png" alt="Image" style="width: 70%; margin-bottom: 20%;"></center> 
-        </div>
-    </section>
+
 
     <!--====== DELIVERY PART ENDS ======-->
 

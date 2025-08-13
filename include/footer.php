@@ -53,8 +53,6 @@
                                 <div class="address">
                                     <h5>BEST WATER SOLUTION PVT. LTD.</h5>
                                     <p>Near Kalika Chowk, Butwal 32907 -11, Kalikanagar, Rupandehi</p>
-                                    <p><strong>Google Map Location:</strong> Best Water Solution Pvt Ltd., Near kalika chowk, Butwal 32907
-                                    </p>
                                     <p><strong>Address:</strong> Butwal -11, Kalikanagar, Rupandehi</p>
                                 </div>
 
@@ -72,7 +70,7 @@
                                     <i class="fa fa-envelope-o"></i>
                                 </div>
                                 <div class="address">
-                                    <p>[email]</p>
+                                    <p>bestwater23@gmail.com</p>
                                 </div>
                             </li>
                         </ul>
