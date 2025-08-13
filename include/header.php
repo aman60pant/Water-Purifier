@@ -56,7 +56,7 @@
                                     <a href="contact">Contact Us</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="enquiry">Enquiry</a>
+                                    <a href="product-services">Product Services</a>
                                 </li>
                             </ul>
                         </div>

@@ -10,7 +10,7 @@
                         </a>
                         <p>We are a trusted and leading provider of high-quality RO water purifiers and services in
                             Nepal.</p>
-                        <span><i class="fa fa-globe"></i>[website link]</span>
+                        <span><i class="fa fa-globe"></i>http://bestroproduct.com</span>
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-3 col-sm-6">

@@ -9,18 +9,19 @@ include("config/connection.php");
 ?>
 
 <?php
-if (isset($_GET['id']))
-	$id = $_GET['id'];
-$q = "SELECT * from miniadmin_tb where id='$id'";
-$run = mysqli_query($con, $q);
-while ($row = mysqli_fetch_array($run)) {
-	$name = $row['name'];
-	$phone = $row['phone'];
-	$email_id = $row['email'];
-	$password = $row['password'];
-	$address = $row['address'];
-	$image = $row['image'];
-	$role = $row['role'];
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+    $q = "SELECT * FROM miniadmin_tb WHERE id='$id' LIMIT 1";
+    $run = mysqli_query($con, $q);
+    if ($row = mysqli_fetch_assoc($run)) {
+        $name = $row['name'];
+        $phone = $row['phone'];
+        $email_id = $row['email'];
+        $password = $row['password'];
+        $address = $row['address'];
+        $image = $row['image'];
+        $role = $row['role'];
+    }
 }
 ?>
 
@@ -56,14 +57,16 @@ if (isset($_POST['post'])) {
         move_uploaded_file($image_tmp, $image_path);
     
         // Update with full path
-        $sql = "UPDATE `miniadmin_tb` SET 
-        `name`='$name',
-        `phone`='$mobile',
-        `address`='$address',
-        `email`='$email',
-        `password`='$password',
-        `image`='$image_path' 
-        WHERE `id`='$id'";
+       $role = mysqli_real_escape_string($con, $_POST['role']);
+$sql = "UPDATE `miniadmin_tb` SET 
+`name`='$name',
+`phone`='$mobile',
+`address`='$address',
+`email`='$email',
+`password`='$password',
+`role`='$role',
+`image`='$image_path' 
+WHERE `id`='$id'";
     }
      else {
 		$sql = "UPDATE `miniadmin_tb` SET 
@@ -159,23 +162,16 @@ if (isset($_POST['post'])) {
     }
     </style>
 </head>
-
-
 <body>
-
     <div class="d-flex" id="wrapper">
-
         <!-- Sidebar -->
         <?php include("include/sidebar.php"); ?>
         <!-- End of Sidebar -->
-
         <!-- Page Content -->
         <div id="page-content-wrapper">
-
             <!-- Topbar -->
             <?php include("include/topbar.php"); ?>
             <!-- End of Topbar -->
-
             <!-- Begin Page Content -->
             <div class="container-fluid">
                 <!--body-->
@@ -227,12 +223,15 @@ if (isset($_POST['post'])) {
                                             <!--form-group-->
                                         </div>
                                         <div class="col-lg-4">
-                                            <div class="form-group ">
-                                                <label>Role</label>
-                                                <input class="input form-control tt" type="text" name="role"
-                                                    placeholder="Enter Password" value="<?= $role ?>" readonly />
-                                            </div>
-                                            <!--form-group-->
+                                             <label>Select Role<span style="color:red"> *</span></label>
+    <select class="form-control tt" name="role" required>
+        <option value="">Choose Sub-Admin Role</option>
+        <option value="Office Admin" <?= ($role == 'Office Admin') ? 'selected' : '' ?>>Office Admin</option>
+        <option value="Service" <?= ($role == 'Service') ? 'selected' : '' ?>>Service</option>
+        <option value="Sales" <?= ($role == 'Sales') ? 'selected' : '' ?>>Sales</option>
+        <option value="StoreKeeper" <?= ($role == 'StoreKeeper') ? 'selected' : '' ?>>StoreKeeper</option>
+        <option value="Account" <?= ($role == 'Account') ? 'selected' : '' ?>>Account</option>
+    </select>
                                         </div>
                                         <div class="col-lg-5">
                                             <div class="form-group position-relative">

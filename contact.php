@@ -107,7 +107,7 @@
                 <div class="contact-info mb-4">
                     <h5>Get in Touch</h5>
                     <p><strong>Office Mail:</strong> bestwater23@gmail.com</p>
-                    <p><strong>Contact Num:</strong> 071-438110</p>
+                    <p><strong>Contact Num:</strong> 071-438110, 9801811118, 9860075190</p>
                 </div>
                 <div class="map-placeholder">
                     <iframe 
@@ -130,12 +130,16 @@
                             <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
                         </div>
                         <div class="mb-3">
-                            <label for="phone" class="form-label">Phone Number</label>
-                            <input type="tel" class="form-control" id="phone" placeholder="Enter phone number">
+                            <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="phone" placeholder="Enter Phone Number" required>
                         </div>
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
                             <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <input type="address" class="form-control" id="address" placeholder="Enter your Address">
                         </div>
                         <div class="mb-3">
                             <label for="message" class="form-label">Message</label>
