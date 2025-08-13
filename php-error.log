@@ -1,0 +1,22 @@
+[24-Apr-2025 13:20:46 Europe/Berlin] PHP Warning:  Undefined variable $id in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 255
+[24-Apr-2025 13:20:46 Europe/Berlin] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 255
+[24-Apr-2025 13:20:46 Europe/Berlin] PHP Warning:  Undefined variable $name in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 259
+[24-Apr-2025 13:20:46 Europe/Berlin] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 259
+[24-Apr-2025 13:20:46 Europe/Berlin] PHP Warning:  Undefined variable $email_error in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 275
+[24-Apr-2025 13:20:46 Europe/Berlin] PHP Warning:  Undefined variable $product_result in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 311
+[24-Apr-2025 13:20:46 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_assoc(): Argument #1 ($result) must be of type mysqli_result, null given in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php:311
+Stack trace:
+#0 D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php(311): mysqli_fetch_assoc(NULL)
+#1 {main}
+  thrown in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 311
+[24-Apr-2025 13:21:55 Europe/Berlin] PHP Warning:  Undefined variable $id in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 255
+[24-Apr-2025 13:21:55 Europe/Berlin] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 255
+[24-Apr-2025 13:21:55 Europe/Berlin] PHP Warning:  Undefined variable $name in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 259
+[24-Apr-2025 13:21:55 Europe/Berlin] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 259
+[24-Apr-2025 13:21:55 Europe/Berlin] PHP Warning:  Undefined variable $email_error in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 275
+[24-Apr-2025 13:21:55 Europe/Berlin] PHP Warning:  Undefined variable $product_result in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 311
+[24-Apr-2025 13:21:55 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: mysqli_fetch_assoc(): Argument #1 ($result) must be of type mysqli_result, null given in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php:311
+Stack trace:
+#0 D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php(311): mysqli_fetch_assoc(NULL)
+#1 {main}
+  thrown in D:\hhh\htdocs\isha\best-water\bestwater-copy\create-customer.php on line 311

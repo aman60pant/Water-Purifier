@@ -1,0 +1,207 @@
+<?php
+session_start();
+ob_start();
+include('admin/config/connection.php');
+
+if (!isset($_SESSION['email'])) {
+    header('Location: manager-portal.php');
+    exit();
+}
+
+$id = $_SESSION['id'];
+$name = $_SESSION['name'];
+$email = $_SESSION['email'];
+$phone = $_SESSION['phone'];
+$aadhar_card = $_SESSION['aadhar_card'];
+$pan_card = $_SESSION['pan_card'];
+$date_of_Joining = $_SESSION['date_of_Joining'];
+$address = $_SESSION['address'];
+$image = $_SESSION['image'];
+$username = $_SESSION['uname'];
+$role = $_SESSION['role'];
+?>
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="description" content="Manager Dashboard - View Sales Salary">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>View-Customer</title>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/slick.css">
+    <link rel="stylesheet" href="css/nice-select.css">
+    <link rel="stylesheet" href="css/jquery.nice-number.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/default.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        .sidebar-custom {
+            background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+            border-right: 2px solid #dee2e6;
+            border-radius: 1rem 0 0 1rem;
+        }
+
+        .sidebar-menu .custom-nav .nav-link {
+            font-weight: 600;
+            color: #343a40;
+            padding: 10px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background-color: #ffffff;
+        }
+
+        .sidebar-menu .custom-nav .nav-link:hover {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu .custom-nav .logout {
+            background-color: #ffe8e8;
+            color: #dc3545;
+        }
+
+        .sidebar-menu .custom-nav .logout:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .search-bar-container {
+            display: inline-block;
+            width: auto;
+            position: relative;
+            margin-right: 10px;
+        }
+
+        .search-bar {
+            width: 250px;
+            padding: 10px 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .search-bar:focus {
+            border-color: #0056b3;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .d-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        h5.text-primary {
+            margin-bottom: 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <?php include("./include/header_manager.php") ?>
+
+    <section id="page-banner" class="pb-5 bg_cover" style="background-color: black; padding-top: 150px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="page-banner-content">
+                        <h1 style="color:white; text-align: center;"><?= htmlspecialchars($role) ?> Manager Login</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard-part" class="py-5" style="background: #f0f8ff;">
+        <div class="container">
+            <div class="row shadow rounded-4 overflow-hidden bg-white" style="min-height: 500px;">
+                <div class="col-lg-3 col-md-4 p-4 sidebar-custom">
+                    <?php include('include/sales-sidebar.php') ?>
+                </div>
+                <div class="col-lg-9 col-md-8 p-4">
+                    <div id="viewAccountList" class="mt-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="search-bar-container">
+                                <input type="text" id="vendorSearch" class="search-bar" placeholder="Search by Miniadmin Name">
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <?php
+                          $query = "
+                            SELECT DISTINCT m.id, m.name,
+                                   COALESCE((
+                                       SELECT s.Balance_left
+                                       FROM salary_payment s
+                                       WHERE s.miniadmin_name = m.name
+                                       ORDER BY s.Total_balance DESC, s.modeOfPayment DESC, s.Payment DESC, s.Balance_left DESC
+                                       LIMIT 1
+                                   ), (
+                                       SELECT SUM(salary) 
+                                       FROM miniadmin_tb 
+                                       WHERE name = m.name
+                                   )) AS total_salary
+                            FROM miniadmin_tb m
+                            WHERE m.id = '$id'
+                            ORDER BY m.name ASC
+                        ";
+                           
+                        $rs_result = mysqli_query($con, $query);
+                        ?>
+    
+                        <table class="table table-bordered table-hover" id="vendorTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Miniadmin Name</th>
+                                    <th>Total Salary (रु.)</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php
+                                $i = 1;
+                                while ($row = mysqli_fetch_array($rs_result)) {
+                                    $miniadminName = $row['name'];
+                                    $totalSalary = $row['total_salary'];
+    
+    
+                                    
+                                ?>
+                                    <tr>
+                                        <td><?= $i++; ?></td>
+                                        <td><?= htmlspecialchars($miniadminName); ?></td>
+                                        <td>रु.<?= number_format($totalSalary, 2); ?></td>
+    
+                                        <td>
+                                            <a href="sales_salary_details.php?miniadminName=<?= urlencode($miniadminName); ?>" class="btn btn-info btn-sm">View Details</a>
+                                        </td>
+                                    </tr>
+                                <?php } ?>
+                            </tbody>
+                        </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
